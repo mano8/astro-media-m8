@@ -11,6 +11,26 @@ service line, so the contract can move without moving the major.
 
 ## [Unreleased]
 
+## [2.3.4] - 2026-12-06 · tracks media-service 3.0.5
+
+**Patch.** Tracks `media-service-m8` `3.0.5` and `@mano8/astro-auth-m8`
+`2.7.4`. The supported backend contract stays `media-service-m8@1.1`
+(service range `>=2.0.0 <4.0.0`).
+
+### Changed
+
+- **Tested service version `3.0.4` → `3.0.5`**
+  (`MEDIA_SERVICE_M8_TESTED_SERVICE_VERSION`, `package.json`
+  `testedServiceVersion`, README). `media-service-m8` 3.0.5 moves to
+  `fastapi-m8` 4.7.0 / `auth-sdk-m8` 3.3.0 and pins `fa-auth-m8` 2.3.0 in its
+  stacks; only `__version__` changes in its package, and `CONTRACT_VERSION`
+  stays `1.1`, so the MIN, MAX and contract constants stay. 3.0.5 was
+  published and read back from Docker Hub on 2026-12-06 (in-container
+  `__version__` `3.0.5`).
+- **`@mano8/astro-auth-m8` `^2.7.3` → `^2.7.4`** (peer and dev dependency),
+  the published release that tracks `fa-auth-m8` 2.3.0 (npm `latest`
+  `2.7.4`, provenance attached, read back 2026-12-06). README floor follows.
+
 ## [2.3.3] - 2026-12-06 · tracks media-service 3.0.4
 
 **Patch.** Tracks `media-service-m8` `3.0.4`, `@mano8/astro-ui-m8` `1.5.4`

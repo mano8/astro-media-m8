@@ -17,20 +17,22 @@ const MEDIA_SERVICE_M8_COMPATIBLE_CONTRACTS = new Set([
 // move is additive (a minor here), not a major. A pre-tier 1.x service is
 // still refused: it cannot serve the authorization behavior this plugin's
 // guards assume.
-// The service version this client was actually exercised against: 3.0.4, on
+// The service version this client was actually exercised against: 3.0.5, on
 // the media-sdk-m8 1.0.0 / media-service-m8 3.0.0 shim-removal cut whose tree
 // every schema here was diffed against. 3.0.1 fixed the hard purge; 3.0.2 is
 // the Debian patch layer, the UTC session clock and typing fixes (the upload
 // reject reason hoisted into a named alias with the same five values); 3.0.3
 // and 3.0.4 move only dependencies (fastapi-m8 4.6.1 then 4.6.2, auth-sdk-m8
-// 3.2.2 then 3.2.3) under the same 1.1 contract.
+// 3.2.2 then 3.2.3) under the same 1.1 contract; 3.0.5 moves to fastapi-m8
+// 4.7.0 / auth-sdk-m8 3.3.0 and fa-auth-m8 2.3.0 in its stacks, again with no
+// served change.
 // Nothing served changes, so this value tracks the fleet's compose pins and
 // gates nothing.
 //
 // The gate is MEDIA_SERVICE_M8_SERVICE_VERSION_RANGE below, which admits the
 // whole 2.x line plus 3.x, so a host pointed at the published 2.1.0 passes
 // preflight unchanged and this value never refuses it.
-export const MEDIA_SERVICE_M8_TESTED_SERVICE_VERSION = "3.0.4";
+export const MEDIA_SERVICE_M8_TESTED_SERVICE_VERSION = "3.0.5";
 export const MEDIA_SERVICE_M8_MIN_SERVICE_VERSION = "2.0.0";
 export const MEDIA_SERVICE_M8_MAX_SERVICE_VERSION_EXCLUSIVE = "4.0.0";
 export const MEDIA_SERVICE_M8_SERVICE_VERSION_RANGE = `>=${MEDIA_SERVICE_M8_MIN_SERVICE_VERSION} <${MEDIA_SERVICE_M8_MAX_SERVICE_VERSION_EXCLUSIVE}`;
