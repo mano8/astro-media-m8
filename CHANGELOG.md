@@ -13,9 +13,10 @@ service line, so the contract can move without moving the major.
 
 ## [2.3.3] - 2026-12-06 · tracks media-service 3.0.4
 
-**Patch.** Tracks `media-service-m8` `3.0.4` and clears the dependency
-advisories. The supported backend contract stays `media-service-m8@1.1`
-(service range `>=2.0.0 <4.0.0`), and no peer or dependency range changes.
+**Patch.** Tracks `media-service-m8` `3.0.4`, `@mano8/astro-ui-m8` `1.5.4`
+and `@mano8/astro-auth-m8` `2.7.3`, and clears the dependency advisories. The
+supported backend contract stays `media-service-m8@1.1` (service range
+`>=2.0.0 <4.0.0`).
 
 ### Changed
 
@@ -26,6 +27,12 @@ advisories. The supported backend contract stays `media-service-m8@1.1`
   lock CVE fixes); `CONTRACT_VERSION` stays `1.1`, so the MIN, MAX and
   contract constants stay. 3.0.4 was published and read back from Docker Hub
   on 2026-12-06 (in-container `__version__` `3.0.4`).
+- **`@mano8/astro-ui-m8` `^1.5.3` → `^1.5.4` and `@mano8/astro-auth-m8`
+  `^2.7.2` → `^2.7.3`** (peer and dev dependency), the published releases
+  that clear their own advisories and move to the Node 26 baseline (npm
+  `latest` `1.5.4` and `2.7.3`, read back 2026-12-06). Floors only rise to
+  published releases; no export changes.
+  `README.md` names both floors.
 
 ### Security
 
