@@ -30,7 +30,7 @@ Pinned to `media-service-m8@1.1` (supported service-version range
 ## Backend contract
 
 This package targets the additive `media-service-m8@1.1` API contract and was
-tested against `media-service-m8` service version `3.0.5`. Supported backend
+tested against `media-service-m8` service version `3.0.6`. Supported backend
 service versions are `>=2.0.0 <4.0.0`.
 
 The contract axis and the service axis move independently, and only the range
@@ -65,7 +65,7 @@ elsewhere.
 npm i @mano8/astro-media-m8 @mano8/astro-auth-m8 zod
 ```
 
-`@mano8/astro-auth-m8` is a required peer at **`^2.7.4` or newer**:
+`@mano8/astro-auth-m8` is a required peer at **`^2.7.5` or newer**:
 `media-service-m8` only accepts `fa-auth-m8`-issued tokens, so the plugin's auth
 adapter must be backed by `fa-auth-m8` (the official plugin, or a custom adapter
 that obtains those tokens). A 1.x auth is not supported — upgrade auth first, or
