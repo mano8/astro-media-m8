@@ -17,7 +17,11 @@ const MEDIA_SERVICE_M8_COMPATIBLE_CONTRACTS = new Set([
 // move is additive (a minor here), not a major. A pre-tier 1.x service is
 // still refused: it cannot serve the authorization behavior this plugin's
 // guards assume.
-// The service version this client was actually exercised against: 3.0.6, on
+// media-service-m8 4.0.0 is a major for its operators only (packaged
+// migrations, MySQL refused, `name:port` webhook hosts, debugpy refused in
+// production) and keeps the 1.1 HTTP contract, so the gate widens again to
+// admit 4.x — additive, a minor here, as the 3.x widening was.
+// The service version this client was actually exercised against: 4.0.0, on
 // the media-sdk-m8 1.0.0 / media-service-m8 3.0.0 shim-removal cut whose tree
 // every schema here was diffed against. 3.0.1 fixed the hard purge; 3.0.2 is
 // the Debian patch layer, the UTC session clock and typing fixes (the upload
@@ -25,16 +29,17 @@ const MEDIA_SERVICE_M8_COMPATIBLE_CONTRACTS = new Set([
 // and 3.0.4 move only dependencies (fastapi-m8 4.6.1 then 4.6.2, auth-sdk-m8
 // 3.2.2 then 3.2.3) under the same 1.1 contract; 3.0.5 moves to fastapi-m8
 // 4.7.0 / auth-sdk-m8 3.3.0 and fa-auth-m8 2.3.0 in its stacks, and 3.0.6
-// moves its stacks to fa-auth-m8 2.4.0 — each again with no served change.
+// moves its stacks to fa-auth-m8 2.4.0; 4.0.0 changes no route, request or
+// response — each again with no served change.
 // Nothing served changes, so this value tracks the fleet's compose pins and
 // gates nothing.
 //
 // The gate is MEDIA_SERVICE_M8_SERVICE_VERSION_RANGE below, which admits the
-// whole 2.x line plus 3.x, so a host pointed at the published 2.1.0 passes
-// preflight unchanged and this value never refuses it.
-export const MEDIA_SERVICE_M8_TESTED_SERVICE_VERSION = "3.0.6";
+// whole 2.x line plus 3.x and 4.x, so a host pointed at the published 2.1.0
+// passes preflight unchanged and this value never refuses it.
+export const MEDIA_SERVICE_M8_TESTED_SERVICE_VERSION = "4.0.0";
 export const MEDIA_SERVICE_M8_MIN_SERVICE_VERSION = "2.0.0";
-export const MEDIA_SERVICE_M8_MAX_SERVICE_VERSION_EXCLUSIVE = "4.0.0";
+export const MEDIA_SERVICE_M8_MAX_SERVICE_VERSION_EXCLUSIVE = "5.0.0";
 export const MEDIA_SERVICE_M8_SERVICE_VERSION_RANGE = `>=${MEDIA_SERVICE_M8_MIN_SERVICE_VERSION} <${MEDIA_SERVICE_M8_MAX_SERVICE_VERSION_EXCLUSIVE}`;
 
 export type MediaServiceM8CompatibilityStatus = "compatible" | "incompatible" | "unknown";

@@ -11,6 +11,35 @@ service line, so the contract can move without moving the major.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-17 · media-service 4.x admitted (additive)
+
+**Minor.** Tracks `media-service-m8` `4.0.0` and `@mano8/astro-auth-m8`
+`2.8.0`. The supported backend contract stays `media-service-m8@1.1`; the
+service range widens to `>=2.0.0 <5.0.0`.
+
+### Changed
+
+- **`MEDIA_SERVICE_M8_MAX_SERVICE_VERSION_EXCLUSIVE` `"4.0.0"` → `"5.0.0"`**,
+  so `MEDIA_SERVICE_M8_SERVICE_VERSION_RANGE` and `package.json`
+  `mediaServiceM8.serviceVersionRange` read `>=2.0.0 <5.0.0`.
+  `media-service-m8` `4.0.0` is a major for its operators (packaged
+  migrations, MySQL refused, `name:port` entries in
+  `MEDIA_WEBHOOK_ALLOWED_INTERNAL_HOSTS`, debugpy refused in production). It
+  changes no route, request or response, and its `CONTRACT_VERSION` stays
+  `1.1`. Admitting it is therefore additive, a minor here, as the 3.x
+  widening was in `2.1.0`. Until this release the gate called a `4.0.0`
+  service incompatible (`media-service-m8` 4.0.0 upgrade note, item 7).
+  `MEDIA_SERVICE_M8_MIN_SERVICE_VERSION` and the contract constants stay.
+- **Tested service version `3.0.6` → `4.0.0`**
+  (`MEDIA_SERVICE_M8_TESTED_SERVICE_VERSION`, `package.json`
+  `testedServiceVersion`, README). `4.0.0` was published on 2026-12-16 and
+  read back from Docker Hub (tag `v4.0.0`, in-image `__version__` `4.0.0`).
+- **`@mano8/astro-auth-m8` `^2.7.5` → `^2.8.0`** (peer and dev dependency),
+  the published release that tracks `fa-auth-m8` 2.5.2 and isolates
+  identities across sign-in, sign-out and other tabs (npm `latest` `2.8.0`,
+  read back 2026-12-17, provenance attached). The lock moves that one
+  package. README floor follows.
+
 ## [2.3.5] - 2026-12-07 · tracks media-service 3.0.6
 
 **Patch.** Tracks `media-service-m8` `3.0.6` and `@mano8/astro-auth-m8`
