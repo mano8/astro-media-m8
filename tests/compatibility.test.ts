@@ -72,7 +72,11 @@ describe("media-service-m8 compatibility", () => {
     // 3.x (the MINIO_* shim removal / S3_* rename, no contract change) is
     // admitted; the exclusive maximum moved to 4.0.0 for it.
     expect(isMediaServiceM8ServiceVersionCompatible("3.0.0")).toBe(true);
-    expect(isMediaServiceM8ServiceVersionCompatible("4.0.0")).toBe(false);
+    // 4.x (packaged migrations, SSRF guard; the 1.1 contract unchanged) is
+    // admitted too; the exclusive maximum moved to 5.0.0 for it.
+    expect(isMediaServiceM8ServiceVersionCompatible("4.0.0")).toBe(true);
+    expect(isMediaServiceM8ServiceVersionCompatible("4.9.9")).toBe(true);
+    expect(isMediaServiceM8ServiceVersionCompatible("5.0.0")).toBe(false);
     expect(isMediaServiceM8ServiceVersionCompatible("nope")).toBe(false);
     expect(getMediaServiceM8Compatibility({ service_version: "2.0.0" }).status).toBe("compatible");
     expect(getMediaServiceM8Compatibility({ version: "0.9.0" }).status).toBe("incompatible");
@@ -112,10 +116,16 @@ describe("media-service-m8 compatibility", () => {
     });
     expect(() => assertMediaServiceM8Compatibility(meta)).not.toThrow();
 
-    // Adjacent out-of-range service version on the same payload shape.
+    // The tested 4.0.0 service on the same payload shape is admitted.
     expect(getMediaServiceM8Compatibility({ ...meta, version: "4.0.0" })).toMatchObject({
-      status: "incompatible",
+      status: "compatible",
       serviceVersion: "4.0.0"
+    });
+
+    // Adjacent out-of-range service version on the same payload shape.
+    expect(getMediaServiceM8Compatibility({ ...meta, version: "5.0.0" })).toMatchObject({
+      status: "incompatible",
+      serviceVersion: "5.0.0"
     });
   });
 
