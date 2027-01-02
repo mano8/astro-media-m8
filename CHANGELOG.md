@@ -11,6 +11,23 @@ service line, so the contract can move without moving the major.
 
 ## [Unreleased]
 
+### Security
+
+- **Dev-dependency advisories (`npm audit --audit-level=high`).**
+  - `domutils` 3.2.2 carried five high advisories (GHSA-42h4-gpjh-8xhf and
+    others), reached through `astro` → `svgo` 4.1.0 → `css-select` 6. The
+    fix (`domutils` 4.1.0 or later) needs `css-select` 7, and no `svgo`
+    release takes it yet. An `overrides` entry, `"domutils": "^4.1.0"`,
+    moves it to 4.2.0, in the same way as the existing `css-what`
+    override. svgo's selector plugins (`inlineStyles`,
+    `removeAttributesBySelector`) were checked working on the new tree.
+  - A lockfile-only `npm audit fix` moves `parse5` 8.0.1 → 8.1.1
+    (GHSA-wp8c-jm64-5g84, under `jsdom`), `js-yaml` 4.3.2 → 4.4.1 and
+    `minimatch` 11.0.10 → 11.0.33.
+
+  All are development dependencies: the published package and its peer
+  range are unchanged.
+
 ## [2.4.0] - 2026-12-17 · media-service 4.x admitted (additive)
 
 **Minor.** Tracks `media-service-m8` `4.0.0` and `@mano8/astro-auth-m8`
