@@ -116,7 +116,8 @@
   },
   "overrides": {
     "esbuild": "^0.28.2",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   },
   "mediaServiceM8": {
     "contract": "media-service-m8@1.1",
